@@ -1,0 +1,7 @@
+path: /mnt/hdd_6tb_sdc/LHT/processed_original
+
+train: images/train
+val: images/valid
+
+names:
+  0: plate

@@ -1,0 +1,7 @@
+*.txt
+*.png
+*.pt
+__pycache__/
+run/
+*.csv
+*.jpg

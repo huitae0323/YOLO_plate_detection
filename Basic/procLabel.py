@@ -1,0 +1,35 @@
+from path import pathTrain, pathValid, pathProcLabel
+import torch
+import glob
+import os
+import json
+from utils_ import bboxProc, pathMatching
+
+labelTrainPath=pathTrain+"**/*.json"
+labelValidPath=pathValid+"**/*.json"
+
+labelTrain=sorted(glob.glob(labelTrainPath, recursive=True))
+labelValid=sorted(glob.glob(labelValidPath, recursive=True))
+
+
+def procLabel(filePath, savePath):
+    for i, fp in enumerate(filePath):
+        fileName=f"image{i+1}.txt"
+        with open(fp, 'r') as f:
+            j=json.load(f)
+        plateData=j["Learning_Data_Info"]["annotations"][0]["license_plate"]
+        bboxs=[]
+        lengthRaw=j["Raw_Data_Info"]["resolution"]
+        shape=[int(x.strip()) for x in lengthRaw.split(',')]
+        for d in plateData:
+            bboxRaw=d["bbox"]
+            bbox=bboxProc(bboxRaw, shape)
+            bboxs.append(bbox)
+        with open(savePath+fileName, 'w') as f:
+            for bbx in bboxs:
+                f.write(f"0 {bbx[0]} {bbx[1]} {bbx[2]} {bbx[3]}\n")
+
+print("===========시작1============")
+procLabel(labelTrain, "/mnt/hdd_6tb_sdc/LHT/processed_original/labels/train/")
+print("===========시작2============")
+procLabel(labelValid, "/mnt/hdd_6tb_sdc/LHT/processed_original/labels/valid/")
