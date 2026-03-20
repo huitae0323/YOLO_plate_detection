@@ -2,6 +2,6 @@
 *.png
 *.pt
 __pycache__/
-run/
+runs/
 *.csv
 *.jpg
